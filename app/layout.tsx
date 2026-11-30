@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const fonts = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap";
+const fonts = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap";
 
 export const metadata: Metadata = {
   title: { default: "Trakivo", template: "%s · Trakivo" },
-  description: "Trakivo is a click, conversion and payout tracker for affiliate campaigns.",
+  description: "Trakivo is a book of record for paid clicks: the redirect, the postback, and the payout stay on one line.",
 };
 
-export const viewport: Viewport = { themeColor: "#0b1222" };
+export const viewport: Viewport = { themeColor: "#e8e2d4" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -3,12 +3,12 @@ import { one } from "@/lib/db";
 import { formatStamp, money, num, percent } from "@/lib/format";
 import { dashboardRange } from "@/lib/queries";
 import { publicBase } from "@/lib/tracking";
-import { Card, EmptyState, PageHeader, Pill, Stat, Tabs, btnGhost, btnSm, linkClass, td, th, toneFor } from "@/components/ui";
+import { Card, EmptyState, PageHeader, Pill, Tabs, btnGhost, btnSm, linkClass, td, th, toneFor } from "@/components/ui";
 import { MoneyChart, ShareBar, TrafficChart } from "@/components/charts";
 import { CopyButton } from "@/components/copy-button";
 import { Icon } from "@/components/icons";
 
-export const metadata = { title: "Dashboard" };
+export const metadata = { title: "Today's book" };
 
 const RANGES = [7, 14, 30] as const;
 
@@ -38,8 +38,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   return (
     <div>
       <PageHeader
-        title="Dashboard"
-        description={`Live totals for ${data.from} to ${data.to}, IST. Fraud and blocked clicks are left out of the totals.`}
+        title="Today's book"
+        description={`Opening figures for ${data.from} to ${data.to}, IST. Fraud and blocked clicks stay out of the totals. Approved conversions are the only ones in revenue, payout, and profit.`}
         action={
           <>
             <Tabs className="" items={RANGES.map((value) => ({ href: `/dashboard?range=${value}`, label: `${value} days`, active: value === days }))} />
@@ -48,16 +48,24 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Clicks" value={num(totals.clicks)} hint={change(totals.clicks, previous.clicks)} icon="click" />
-        <Stat label="Unique clicks (by IP)" value={num(data.uniqueClicks)} hint={`${num(data.flaggedClicks)} flagged or blocked`} icon="users" />
-        <Stat label="Conversions" value={num(totals.conversions)} hint={`CR ${percent(cr)} · ${change(totals.conversions, previous.conversions)}`} icon="target" tone="success" />
-        <Stat label="Revenue" value={money(totals.revenue, currency)} hint={change(totals.revenue, previous.revenue)} icon="chart" />
-        <Stat label="Affiliate payouts" value={money(totals.payout, currency)} hint={`${percent(totals.revenue ? totals.payout / totals.revenue : 0)} of revenue`} icon="wallet" tone="warning" />
-        <Stat label="Net profit" value={money(profit, currency)} hint={`Margin ${percent(totals.revenue ? profit / totals.revenue : 0)}`} icon="activity" tone="success" />
-        <Stat label="EPC" value={money(totals.clicks ? totals.revenue / totals.clicks : 0, currency)} hint="Revenue per click" icon="zap" />
-        <Stat label="Access requests" value={num(data.pending)} hint={data.pending ? "Waiting for approval" : "Nothing waiting"} icon="shield" tone={data.pending ? "warning" : "brand"} />
-      </div>
+      <dl className="grid border border-border bg-surface sm:grid-cols-2">
+        {[
+          ["Clicks", num(totals.clicks), change(totals.clicks, previous.clicks)],
+          ["Unique clicks", num(data.uniqueClicks), `${num(data.flaggedClicks)} flagged or blocked`],
+          ["Conversions", num(totals.conversions), `CR ${percent(cr)} · ${change(totals.conversions, previous.conversions)}`],
+          ["Revenue", money(totals.revenue, currency), change(totals.revenue, previous.revenue)],
+          ["Payouts", money(totals.payout, currency), `${percent(totals.revenue ? totals.payout / totals.revenue : 0)} of revenue`],
+          ["Profit", money(profit, currency), `Margin ${percent(totals.revenue ? profit / totals.revenue : 0)}`],
+          ["EPC", money(totals.clicks ? totals.revenue / totals.clicks : 0, currency), "Revenue per click"],
+          ["Access requests", num(data.pending), data.pending ? "Waiting for approval" : "Nothing waiting"],
+        ].map(([label, value, hint]) => (
+          <div key={label} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-b border-border px-4 py-3 odd:sm:border-r">
+            <dt className="text-[12px] uppercase tracking-[0.12em] text-faint">{label}</dt>
+            <dd className="font-display text-[1.7rem] leading-none tabular-nums">{value}</dd>
+            <dd className="col-span-2 mt-1 text-[12px] text-muted">{hint}</dd>
+          </div>
+        ))}
+      </dl>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[1.45fr_1fr]">
         <Card title="Clicks and conversions" description={`Per IST day, last ${days} days`}>
