@@ -27,7 +27,7 @@ export default async function Home() {
     <div className="bg-canvas text-ink">
       <MarketingNav />
       <main>
-        <section className="mx-auto grid max-w-[1180px] gap-12 px-5 pb-8 pt-14 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:pt-20">
+        <section className="mx-auto grid max-w-[1180px] items-end gap-10 px-5 pb-8 pt-10 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pt-14">
           <div>
             <p className="font-mono text-[12px] text-faint">trakivo.co · measurement</p>
             <h1 className="mt-4 max-w-xl font-display text-[3.3rem] font-medium leading-[0.98] sm:text-[4.6rem]">A book of record for every paid click.</h1>
@@ -37,6 +37,13 @@ export default async function Home() {
               <a href="#record" className="text-[14px] underline decoration-border-strong underline-offset-4">Start at the record</a>
             </div>
           </div>
+          <figure className="bg-surface">
+            <img src="/photos/binder.jpg" alt="An open black binder with blank leaves, the physical analogue of a record that has not been written yet." className="aspect-[4/5] w-full object-cover object-center" />
+            <figcaption className="px-1 py-2 font-mono text-[11px] text-faint">Photograph by Marjan Blan, Unsplash License. The book is empty until a click is written.</figcaption>
+          </figure>
+        </section>
+
+        <section className="mx-auto grid max-w-[1180px] items-start gap-10 px-5 pb-12 sm:px-8 lg:grid-cols-[0.72fr_1.28fr]">
           <aside className="border border-border bg-surface">
             <div className="flex items-baseline justify-between border-b border-border px-4 py-3">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">Illustrative folio</p>
@@ -62,6 +69,38 @@ export default async function Home() {
               ))}
             </dl>
           </aside>
+          <figure className="border border-ink bg-surface">
+            <figcaption className="flex items-baseline justify-between border-b border-ink px-4 py-3">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em]">The line, drawn</span>
+              <span className="font-mono text-[11px] text-faint">One click. Not a customer count.</span>
+            </figcaption>
+            <svg viewBox="0 0 640 460" className="h-auto w-full" role="img" aria-label="A click is stored, redirected with HTTP 302, matched to a postback, and posted to a statement only if approved.">
+              <rect width="640" height="460" fill="#f4efe4" />
+              <path d="M48 118 V400" stroke="#1f4d3a" strokeWidth="1.4" />
+              {[
+                [118, "01", "Click stored", "id, time, IP, device, subs"],
+                [188, "02", "HTTP 302", "no page, no cookie, no-store"],
+                [258, "03", "Postback", "click_id and txid"],
+                [328, "04", "Match or drop", "unknown id, or txid already kept"],
+                [398, "05", "Statement", "approved revenue minus payout"],
+              ].map(([y, n, title, note]) => (
+                <g key={n}>
+                  <circle cx="48" cy={y as number} r="4" fill="#1f4d3a" />
+                  <text x="72" y={(y as number) - 8} fill="#8a8175" fontFamily="IBM Plex Mono, ui-monospace, monospace" fontSize="11">{n}</text>
+                  <text x="108" y={(y as number) - 8} fill="#1c1914" fontFamily="Fraunces, Georgia, serif" fontSize="22">{title}</text>
+                  <text x="108" y={(y as number) + 14} fill="#5c564c" fontFamily="Public Sans, sans-serif" fontSize="13">{note}</text>
+                </g>
+              ))}
+              <rect x="400" y="100" width="200" height="280" fill="none" stroke="#1c1914" />
+              <text x="416" y="128" fill="#1f4d3a" fontFamily="IBM Plex Mono, ui-monospace, monospace" fontSize="11">FOLIO k7f2q9xd</text>
+              <text x="416" y="162" fill="#1c1914" fontFamily="IBM Plex Mono, ui-monospace, monospace" fontSize="12">302  advertiser.example</text>
+              <text x="416" y="186" fill="#1c1914" fontFamily="IBM Plex Mono, ui-monospace, monospace" fontSize="12">txid ORD-104</text>
+              <text x="416" y="210" fill="#1c1914" fontFamily="IBM Plex Mono, ui-monospace, monospace" fontSize="12">status approved</text>
+              <path d="M416 240 H584" stroke="#cfc6b6" />
+              <text x="416" y="270" fill="#5c564c" fontFamily="Public Sans, sans-serif" fontSize="13">Second send of ORD-104</text>
+              <text x="416" y="292" fill="#1c1914" fontFamily="Public Sans, sans-serif" fontSize="13">is logged, not paid.</text>
+            </svg>
+          </figure>
         </section>
 
         <nav aria-label="Contents" className="border-y border-ink">
@@ -150,11 +189,11 @@ export default async function Home() {
               <h2 className="mt-3 font-display text-[2.4rem] font-medium leading-tight">A statement takes approved conversions that are not already paid.</h2>
               <p className="mt-4 text-[15.5px] leading-relaxed text-muted">Profit on a row is revenue minus payout. Rejected and reversed conversions do not enter a statement. Once a statement is paid, a reversal of a conversion on it is refused. Affiliates see their own conversions. Advertisers see pending conversions on their offers. The public site does not publish a revenue total.</p>
             </div>
-            <div className="border border-border bg-canvas p-6">
-              <p className="font-mono text-[12px] text-faint">The line</p>
+            <figure>
+              <img src="/photos/calculator-papers.jpg" alt="A desktop calculator beside a stack of envelopes, standing in for the arithmetic on a statement: revenue minus payout." className="aspect-[5/4] w-full object-cover" />
+              <figcaption className="mt-2 font-mono text-[11px] text-faint">Photograph, Unsplash License. The arithmetic is revenue minus payout. The public site prints no revenue total.</figcaption>
               <p className="mt-4 font-display text-[2rem] leading-tight">approved revenue − approved payout = profit</p>
-              <p className="mt-4 text-[14px] leading-relaxed text-muted">Custom payouts can be set per affiliate on an offer. If none is set, the offer’s payout is used. Goal-level payout and revenue override the offer when the postback names a goal.</p>
-            </div>
+            </figure>
           </div>
         </section>
 
@@ -197,7 +236,7 @@ export default async function Home() {
                     ["Rules and statements", "Full control", "See flagged traffic", "See flagged traffic"],
                   ].map((row) => (
                     <tr key={row[0]} className="border-t border-border">
-                      {row.map((cell) => <td key={cell} className="px-4 py-3">{cell}</td>)}
+                      {row.map((cell, index) => <td key={`${row[0]}-${index}`} className="px-4 py-3">{cell}</td>)}
                     </tr>
                   ))}
                 </tbody>
