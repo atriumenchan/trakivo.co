@@ -58,7 +58,7 @@ export function MarketingFooter() {
           <p className="mt-3 max-w-xs text-[14px] leading-relaxed">A measurement desk for clicks, postbacks, and the payout that follows.</p>
         </div>
         <FooterColumn title="The book" links={[["Measure", "/measure"], ["Record", "/record"], ["Match", "/match"], ["Books", "/books"], ["Statements", "/statements"], ["Quality", "/quality"], ["Desks", "/desks"]]} />
-        <FooterColumn title="The desk" links={[["Sign in", "/login"], ["Redirect specification", "/click-tracker"], ["Terms of Service", "/terms"], ["Privacy policy", "/privacy"], ["marketing@trakivo.co", "mailto:marketing@trakivo.co"]]} />
+        <FooterColumn title="The desk" links={[["Sign in", "/login"], ["Documentation", "/docs"], ["Redirect specification", "/click-tracker"], ["Terms of Service", "/terms"], ["Privacy policy", "/privacy"], ["marketing@trakivo.co", "mailto:marketing@trakivo.co"]]} />
       </div>
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 px-5 py-5 text-[12.5px] sm:px-8">
