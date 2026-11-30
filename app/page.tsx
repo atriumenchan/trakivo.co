@@ -103,6 +103,29 @@ export default async function Home() {
           </figure>
         </section>
 
+        <section className="border-y border-border bg-surface" aria-label="Illustrative book">
+          <div className="mx-auto max-w-[1180px] px-5 py-10 sm:px-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-display text-[1.8rem] font-medium">The book, on one line</h2>
+              <p className="font-mono text-[11px] text-faint">Illustrative. Not live traffic.</p>
+            </div>
+            <dl className="mt-5 grid border border-border bg-canvas sm:grid-cols-3">
+              {[
+                ["Clicks", "1", "The folio above"],
+                ["Approved conversions", "1", "ORD-104 matched"],
+                ["Profit", "revenue − payout", "Rejected rows stay at zero"],
+              ].map(([label, value, hint]) => (
+                <div key={label} className="border-b border-border px-4 py-4 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
+                  <dt className="text-[12px] uppercase tracking-[0.12em] text-faint">{label}</dt>
+                  <dd className="mt-2 font-display text-[1.7rem] leading-none">{value}</dd>
+                  <dd className="mt-2 text-[13px] text-muted">{hint}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-[13px] text-muted">The signed-in book uses the same three fields from the database. This row is the shape of that book, not a count of customers.</p>
+          </div>
+        </section>
+
         <nav aria-label="Contents" className="border-y border-ink">
           <ol className="mx-auto flex max-w-[1180px] gap-6 overflow-x-auto px-5 py-4 sm:px-8">
             {CONTENTS.map(([n, title, href]) => (
